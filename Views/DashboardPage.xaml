@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameBacklog.Views.DashboardPage"
+             Title="GameBacklog">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="Mi biblioteca"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ColorTexto}" />
+            <Label Text="Resumen de tus videojuegos"
+                   TextColor="{StaticResource ColorTextoSecundario}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource ColorPrimario}" />
+
+            <Border Style="{StaticResource EstiloTarjeta}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="TOTAL DE VIDEOJUEGOS" Style="{StaticResource EstiloKpiTitulo}" />
+                    <Label Text="{Binding Total}"
+                           Style="{StaticResource EstiloKpiNumero}"
+                           TextColor="{StaticResource ColorPrimario}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="PENDIENTES" Style="{StaticResource EstiloKpiTitulo}" />
+                        <Label Text="{Binding Pendientes}"
+                               Style="{StaticResource EstiloKpiNumero}"
+                               TextColor="{StaticResource ColorPendiente}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="JUGANDO" Style="{StaticResource EstiloKpiTitulo}" />
+                        <Label Text="{Binding Jugando}"
+                               Style="{StaticResource EstiloKpiNumero}"
+                               TextColor="{StaticResource ColorJugando}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="TERMINADOS" Style="{StaticResource EstiloKpiTitulo}" />
+                        <Label Text="{Binding Terminados}"
+                               Style="{StaticResource EstiloKpiNumero}"
+                               TextColor="{StaticResource ColorTerminado}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="ABANDONADOS" Style="{StaticResource EstiloKpiTitulo}" />
+                        <Label Text="{Binding Abandonados}"
+                               Style="{StaticResource EstiloKpiNumero}"
+                               TextColor="{StaticResource ColorAbandonado}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="Ver biblioteca"
+                    Style="{StaticResource BotonPrimario}"
+                    Command="{Binding IrABibliotecaCommand}" />
+            <Button Text="Registrar videojuego"
+                    Style="{StaticResource BotonSecundario}"
+                    Command="{Binding NuevoJuegoCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

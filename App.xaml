@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameBacklog.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <Color x:Key="ColorFondo">#12141C</Color>
+            <Color x:Key="ColorTarjeta">#1E2130</Color>
+            <Color x:Key="ColorBorde">#2E3348</Color>
+            <Color x:Key="ColorPrimario">#7C5CFF</Color>
+            <Color x:Key="ColorTexto">#F1F5F9</Color>
+            <Color x:Key="ColorTextoSecundario">#94A3B8</Color>
+            <Color x:Key="ColorPeligro">#EF4444</Color>
+
+            <Color x:Key="ColorPendiente">#F59E0B</Color>
+            <Color x:Key="ColorJugando">#22D3EE</Color>
+            <Color x:Key="ColorTerminado">#22C55E</Color>
+            <Color x:Key="ColorAbandonado">#EF4444</Color>
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorFondo}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+            <Style TargetType="SearchBar">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="TitleColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+            </Style>
+
+            <Style x:Key="EstiloTarjeta" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorTarjeta}" />
+                <Setter Property="Stroke" Value="{StaticResource ColorBorde}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="14" />
+            </Style>
+
+            <Style x:Key="EstiloEstado" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPendiente}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Padding" Value="10,3" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+                <Style.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding Estado}" Value="Jugando">
+                        <Setter Property="BackgroundColor" Value="{StaticResource ColorJugando}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding Estado}" Value="Terminado">
+                        <Setter Property="BackgroundColor" Value="{StaticResource ColorTerminado}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding Estado}" Value="Abandonado">
+                        <Setter Property="BackgroundColor" Value="{StaticResource ColorAbandonado}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="BotonPrimario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPrimario}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="46" />
+            </Style>
+
+            <Style x:Key="BotonSecundario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorBorde}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="46" />
+            </Style>
+
+            <Style x:Key="BotonPeligro" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPeligro}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="46" />
+            </Style>
+
+            <Style x:Key="EstiloKpiTitulo" TargetType="Label">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+
+            <Style x:Key="EstiloKpiNumero" TargetType="Label">
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

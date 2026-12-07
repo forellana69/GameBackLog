@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameBacklog.Views.JuegoFormPage"
+             Title="Videojuego">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Label Text="{Binding Titulo}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ColorTexto}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource ColorPrimario}" />
+
+            <Label Text="Nombre" Style="{StaticResource EstiloKpiTitulo}" />
+            <Entry Placeholder="Nombre del videojuego"
+                   MaxLength="100"
+                   Text="{Binding Nombre}"
+                   TextColor="{StaticResource ColorTexto}"
+                   PlaceholderColor="{StaticResource ColorTextoSecundario}" />
+
+            <Label Text="Plataforma" Style="{StaticResource EstiloKpiTitulo}" />
+            <Picker Title="Selecciona una plataforma"
+                    ItemsSource="{Binding Plataformas}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding PlataformaSeleccionada}"
+                    TextColor="{StaticResource ColorTexto}"
+                    TitleColor="{StaticResource ColorTextoSecundario}" />
+
+            <Label Text="Género" Style="{StaticResource EstiloKpiTitulo}" />
+            <Picker Title="Selecciona un género"
+                    ItemsSource="{Binding Generos}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding GeneroSeleccionado}"
+                    TextColor="{StaticResource ColorTexto}"
+                    TitleColor="{StaticResource ColorTextoSecundario}" />
+
+            <Label Text="Estado" Style="{StaticResource EstiloKpiTitulo}" />
+            <Picker Title="Selecciona un estado"
+                    ItemsSource="{Binding Estados}"
+                    SelectedItem="{Binding EstadoSeleccionado}"
+                    TextColor="{StaticResource ColorTexto}"
+                    TitleColor="{StaticResource ColorTextoSecundario}" />
+
+            <Button Text="Guardar"
+                    Style="{StaticResource BotonPrimario}"
+                    Margin="0,12,0,0"
+                    Command="{Binding GuardarCommand}" />
+            <Button Text="Cancelar"
+                    Style="{StaticResource BotonSecundario}"
+                    Command="{Binding CancelarCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

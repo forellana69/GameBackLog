@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:GameBacklog.ViewModels"
+             x:Class="GameBacklog.Views.DetalleJuegoPage"
+             Title="Detalle">
+
+    <CollectionView ItemsSource="{Binding Sesiones}"
+                    SelectionMode="None"
+                    Margin="12,0">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="12" Padding="0,12,0,8">
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{StaticResource ColorPrimario}" />
+
+                <Border Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="6" BindingContext="{Binding JuegoActual}">
+                        <Label Text="{Binding Nombre}"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ColorTexto}" />
+                        <Border Style="{StaticResource EstiloEstado}">
+                            <Label Text="{Binding Estado}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#12141C" />
+                        </Border>
+                        <Label Text="{Binding NombrePlataforma, StringFormat='Plataforma: {0}'}"
+                               TextColor="{StaticResource ColorTextoSecundario}" />
+                        <Label Text="{Binding NombreGenero, StringFormat='Género: {0}'}"
+                               TextColor="{StaticResource ColorTextoSecundario}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text="Editar"
+                            Style="{StaticResource BotonPrimario}"
+                            Command="{Binding EditarJuegoCommand}" />
+                    <Button Grid.Column="1"
+                            Text="Eliminar"
+                            Style="{StaticResource BotonPeligro}"
+                            Command="{Binding EliminarJuegoCommand}" />
+                </Grid>
+
+                <Border Style="{StaticResource EstiloTarjeta}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Sesión de juego"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ColorTexto}" />
+
+                        <Label Text="Fecha" Style="{StaticResource EstiloKpiTitulo}" />
+                        <DatePicker Date="{Binding FechaSesion}"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="{StaticResource ColorTexto}" />
+
+                        <Label Text="Comentario" Style="{StaticResource EstiloKpiTitulo}" />
+                        <Editor Placeholder="Escribe un comentario o reseña"
+                                MaxLength="300"
+                                AutoSize="TextChanges"
+                                HeightRequest="90"
+                                Text="{Binding ComentarioSesion}"
+                                TextColor="{StaticResource ColorTexto}"
+                                PlaceholderColor="{StaticResource ColorTextoSecundario}" />
+
+                        <Button Text="{Binding TextoBotonSesion}"
+                                Style="{StaticResource BotonPrimario}"
+                                Command="{Binding GuardarSesionCommand}" />
+                        <Button Text="Cancelar edición"
+                                Style="{StaticResource BotonSecundario}"
+                                IsVisible="{Binding EditandoSesion}"
+                                Command="{Binding CancelarEdicionSesionCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Sesiones registradas"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ColorTexto}" />
+                <Label Text="Aún no hay sesiones para este videojuego."
+                       IsVisible="{Binding NoHaySesiones}"
+                       TextColor="{StaticResource ColorTextoSecundario}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Border Style="{StaticResource EstiloTarjeta}" Margin="0,4">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ColorPrimario}" />
+                        <Label Text="{Binding Comentario}"
+                               TextColor="{StaticResource ColorTexto}" />
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                            <Button Text="Editar"
+                                    Style="{StaticResource BotonSecundario}"
+                                    HeightRequest="36"
+                                    Padding="14,0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DetalleJuegoViewModel}}, Path=EditarSesionCommand}"
+                                    CommandParameter="{Binding .}" />
+                            <Button Text="Eliminar"
+                                    Style="{StaticResource BotonPeligro}"
+                                    HeightRequest="36"
+                                    Padding="14,0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DetalleJuegoViewModel}}, Path=EliminarSesionCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
